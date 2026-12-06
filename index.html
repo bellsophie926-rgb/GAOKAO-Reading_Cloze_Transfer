@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading &amp; Cloze Lab · Midterm Follow-up</title>
+  <style>
+    :root{--ink:#193047;--muted:#607487;--paper:#fffdf8;--bg:#edf3f6;--line:#d8e2e8;--blue:#184e71;--pale:#e9f4f7;--green:#14795d;--red:#aa513b;--gold:#efbb62}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,select,textarea,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+    .top{padding:20px clamp(16px,3vw,42px);background:#17384e;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{font:700 1.35rem/1.2 Georgia,serif;letter-spacing:.01em}.sub{font-size:.85rem;color:#cbdbe5;margin-top:4px}
+    .nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{border:1px solid #7c9cb1;background:transparent;color:#fff;padding:8px 13px;border-radius:100px}.nav button.active{background:#fff;color:#17384e}
+    .intro{max-width:1250px;margin:18px auto 0;padding:0 18px;color:#425c70;font-size:.93rem}
+    .intro strong{color:#123c57}.layout{max-width:1450px;margin:15px auto 50px;padding:0 18px;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(360px,.78fr);gap:18px;align-items:start}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px #1b45610b;overflow:hidden}.panelhead{padding:20px 24px 14px;border-bottom:1px solid var(--line)}
+    .eyebrow{font-weight:700;color:#326b87;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}.panel h1,.panel h2{margin:4px 0 5px;line-height:1.24}.panel h1{font:700 clamp(1.5rem,2.2vw,2.15rem) Georgia,serif}.panel h2{font-size:1.22rem}.metadata{font-size:.84rem;color:var(--muted)}
+    .article{padding:19px 26px 27px;font:17px/1.79 Georgia,"Times New Roman",serif}.article p{margin:0 0 17px}.num{font:700 .77rem/1.7 system-ui,sans-serif;color:#4386a1;display:inline-block;min-width:38px;vertical-align:2px}.article.locked{min-height:420px;display:grid;place-items:center;color:var(--muted);font:1rem/1.6 system-ui,sans-serif;text-align:center;padding:45px}
+    .work{padding:19px 22px 24px}.timer{display:flex;justify-content:space-between;align-items:center;background:#eff6f7;border-radius:12px;padding:11px 14px;margin-bottom:18px;font-variant-numeric:tabular-nums}.timer strong{font-size:1.1rem}.hint{font-size:.86rem;color:var(--muted)}
+    .start{width:100%;border:0;border-radius:10px;background:var(--blue);color:#fff;padding:12px 18px;font-weight:700}.start:hover,.submit:hover{filter:brightness(1.1)}
+    .question{font:700 1.12rem/1.45 Georgia,serif;margin:12px 0 14px}.options{display:grid;gap:9px;margin-bottom:17px}.option{display:flex;align-items:flex-start;gap:10px;border:1px solid #cbdce5;border-radius:10px;padding:11px 12px;line-height:1.45;cursor:pointer}.option:has(input:checked){border-color:#286788;background:#eaf4f7}.option input{margin-top:4px;accent-color:#195b7c}.letter{font-weight:800;color:#276885;min-width:18px}
+    .portal input{display:block;min-width:0;border:1px solid #bacbd5;border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink)}
+    .submit{width:100%;margin-top:12px;background:#174f71;color:#fff;border:0;border-radius:10px;padding:12px;font-weight:700}.error{color:var(--red);font-size:.9rem;min-height:22px;margin-top:6px}
+    .feedback{border-top:1px solid var(--line);padding:18px 22px 25px;background:#fbfdfb}.verdict{font-weight:800;font-size:1.13rem}.good{color:var(--green)}.bad{color:var(--red)}.feedback h3{font-size:.94rem;margin:18px 0 7px}.feedback p{margin:8px 0}.feedback ul{padding-left:20px;margin:8px 0}.feedback li{margin:8px 0}.codebox{background:#e9f3ef;border:1px solid #bbd8ca;border-radius:12px;padding:14px;margin:16px 0}.code{font:700 1.65rem/1.1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;color:#154f48;overflow-wrap:anywhere}.copy{padding:5px 10px;border:1px solid #aacbc0;background:#fff;border-radius:7px;margin-top:9px}.method{border-left:3px solid var(--gold);padding-left:12px;color:#445a69}
+    .portal{max-width:980px;margin:18px auto 50px;padding:25px}.portal h1{font:700 1.9rem Georgia,serif}.portal .row{display:flex;gap:9px}.portal .row input{flex:1;text-transform:uppercase;letter-spacing:.1em;font-family:monospace}.portal .row button{border:0;background:var(--blue);color:white;border-radius:8px;padding:8px 17px}.report{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}.report dl{display:grid;grid-template-columns:175px 1fr;gap:7px 15px}.report dt{font-weight:700;color:#526a79}.report dd{margin:0}.local{background:#f1f6f8;border-radius:9px;padding:12px;margin-top:14px}.smallprint{color:var(--muted);font-size:.85rem}.hidden{display:none!important}
+    #readingPanel{overflow:visible;min-width:0}
+    .annotation-tools{position:sticky;top:0;z-index:4;padding:10px 14px 8px;border-bottom:1px solid var(--line);background:#f1f7fa}
+    .tool-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+    .tool-row button,.note-actions button{border:1px solid #bdcfd9;background:#fff;color:#174560;border-radius:7px;padding:5px 8px;font-size:.82rem;line-height:1.4}
+    .tool-row button[aria-pressed="true"]{background:#184e71;color:#fff;border-color:#184e71;font-weight:700}
+    .tool-row button:focus-visible,.note-actions button:focus-visible{outline:2px solid #1a6d9d;outline-offset:2px}
+    #toolHint{color:#445f73;font-size:.78rem;margin:6px 0 0;line-height:1.35}
+    .article{position:relative}
+    .article[data-tool]:not([data-tool="read"]){touch-action:none;-webkit-user-select:none;user-select:none;cursor:crosshair}
+    .article[data-tool="erase"]{cursor:cell}
+    .word.is-highlighted,.word.preview-highlight{background:#ffe780;border-radius:2px}
+    .word.is-noted,.word.preview-note{text-decoration:underline dotted #186087 2px;text-underline-offset:.2em}
+    .article[data-tool="read"] .word.is-noted{cursor:pointer}
+    .ink-layer{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;overflow:hidden}
+    .ink-stroke{fill:none;stroke:#2456bb;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+    .note-list{border-top:1px solid var(--line);padding:12px 20px 18px;font-size:.9rem}
+    .note-list h2{font-size:1rem}.note-list ul{margin:.4rem 0 0;padding:0;list-style:none}
+    .note-list button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;color:var(--ink);border:1px solid var(--line);background:#f4f8fa;border-radius:8px;padding:8px 11px;margin:6px 0}
+    #noteDialog{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:15px;width:min(440px,calc(100% - 28px));padding:18px 20px}
+    #noteDialog::backdrop{background:#142c4082}
+    #noteDialog h2{margin:0;font-size:1.15rem}#noteExcerpt{color:var(--muted);font:1rem/1.4 Georgia,serif;margin:8px 0 13px}
+    #noteText{display:block;width:100%;min-height:80px;resize:vertical;border:1px solid #9db5c3;border-radius:8px;padding:8px}
+    .note-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+    .note-actions [type="submit"]{background:#184e71;color:#fff}
+    @media(max-width:870px){.layout{grid-template-columns:1fr}.article{font-size:16.5px}.article.locked{min-height:100px;padding:18px}.portal{margin-left:12px;margin-right:12px}.portal .row{flex-wrap:wrap}.portal .row button{width:100%}}
+    @media(max-width:540px){.two{grid-template-columns:1fr}.panelhead,.article,.work,.feedback{padding-left:17px;padding-right:17px}.report dl{grid-template-columns:1fr;gap:0}.report dd{margin-bottom:11px}}
+    @media print{.top,.intro,.work,.feedback,.portal,.annotation-tools,.note-list,#noteDialog,.ink-layer{display:none!important}.layout{display:block}.panel{box-shadow:none;border:0}.article.locked{display:none}}
+    :root{--ink:#192f3b;--paper:#fffdf8;--bg:#eff4f3;--blue:#1b5b62;--green:#146b4b;--red:#9e453b}
+    .top{background:#153941}.nav button.active{color:#153941}.start,.submit{background:var(--blue)}
+    .question-card{padding:0;border:0;min-width:0;margin:0 0 12px;scroll-margin-top:12px}
+    .question-card + .question-card{border-top:1px solid var(--line);padding-top:4px}
+    .question-card legend{padding:0 6px 0 0}.question-card .question{margin:7px 0 12px}
+    .response-tools{margin:3px 0 16px}.response-tools .hint{margin:5px 0}
+    .response-status{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#3e6570;font-size:.83rem}
+    .jump{font-size:.85rem;color:#215e72;font-weight:700}.tool-row .jump{margin-left:auto}
+    .cloze .blank-legend{font-size:.86rem;font-weight:800;color:#346476}
+    .cloze .options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:4px}
+    .cloze .option{font-size:.93rem;gap:6px;padding:7px 8px;align-items:center}
+    .cloze .option input{margin:0}
+    .word.blank{white-space:nowrap;color:#236075;font:bold .88em system-ui,sans-serif}
+    .teaching-notes,.item-review{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#f3f8f7;margin:9px 0}
+    .teaching-notes summary,.item-review summary{font-weight:700;cursor:pointer}
+    .teaching-notes summary{color:#224f60}.item-review[open]{background:#fff}
+    .item-review h4{margin:12px 0 4px;font-size:.85rem}
+    .option-analysis li p{margin:3px 0 9px}.key-option>strong,.filled{color:var(--green)}
+    .paragraph-map{padding-left:24px}
+    .sentence{margin:7px 0 5px;padding:7px 10px;border-left:3px solid #96bcbd;background:#edf6f6;font:1rem/1.5 Georgia,serif}
+    .solved-passage{font:1rem/1.7 Georgia,serif}.solved-passage .num{min-width:25px}.filled-number{color:#4f776f;margin-left:2px}
+    .code{user-select:all}
+    #feedback{scroll-margin-top:12px}
+    @media(min-width:1060px){#readingPanel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain}.jump{display:none}}
+    @media(max-width:430px){.layout{padding:0 10px}.item-review,.teaching-notes{padding:9px}.cloze .option{padding:7px 6px}.cloze .option>span:last-child{overflow-wrap:anywhere}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div><div class="brand">Reading &amp; Cloze Lab</div><div class="sub">MIDTERM FOLLOW-UP · 两篇原创迁移练习</div></div>
+    <nav class="nav" aria-label="练习导航">
+      <button type="button" data-go="0">Reading</button>
+      <button type="button" data-go="1">Cloze</button>
+      <button type="button" data-go="teacher">Teacher portal</button>
+    </nav>
+  </header>
+  <div class="intro" id="intro"><strong>独立作答：</strong>任选一个模块开始。可以划线和批注，直接选择答案，无需先写概括。每篇提交后查看原文依据、逐项解释和本篇代码。</div>
+  <noscript><p class="intro">请下载 HTML 并在支持 JavaScript 的浏览器中打开。</p></noscript>
+  <main class="layout" id="studentView">
+    <section class="panel" id="readingPanel" aria-label="阅读文章">
+      <div class="panelhead"><h1 id="articleTitle"></h1><div class="metadata" id="articleMeta"></div></div>
+      <div class="annotation-tools hidden" id="annotationTools">
+        <div class="tool-row" role="group" aria-label="阅读标注工具">
+          <button type="button" data-tool="read" aria-pressed="true">阅读</button>
+          <button type="button" data-tool="pen" aria-pressed="false"><span aria-hidden="true">✎ </span>画笔</button>
+          <button type="button" data-tool="highlight" aria-pressed="false">荧光笔</button>
+          <button type="button" data-tool="note" aria-pressed="false">批注</button>
+          <button type="button" data-tool="erase" aria-pressed="false">橡皮</button>
+          <button type="button" id="undoAnnotation" disabled>撤销</button>
+          <button type="button" id="clearAnnotations" disabled>清空</button>
+          <a class="jump" href="#answerPanel">到答题区 ↓</a>
+        </div>
+        <p id="toolHint" role="status"></p>
+      </div>
+      <div class="article locked" id="article"><p>点击「开始阅读」，同时显示文章和题目。</p></div>
+      <section class="note-list hidden" id="noteList" aria-label="本篇批注"></section>
+    </section>
+    <section class="panel" id="answerPanel" aria-label="答题区"><div class="panelhead"><div class="eyebrow" id="practiceNo"></div><h2 id="practiceHeading"></h2><div class="metadata" id="minutes"></div></div><div class="work">
+      <div class="timer"><span>本次独立阅读与作答</span><strong id="clock">00:00</strong></div>
+      <button class="start" id="startBtn" type="button">开始阅读与计时</button>
+      <div id="answerArea" class="hidden">
+        <div class="response-tools">
+          <p class="hint" id="direction" lang="en"></p>
+          <div class="response-status"><span id="progress" role="status"></span><a class="jump" href="#readingPanel">回原文 ↑</a></div>
+        </div>
+        <div id="questions"></div>
+        <button class="submit" id="submitBtn" type="button">提交本篇，查看反馈</button><div class="error" id="formError" role="alert"></div>
+      </div></div><div class="feedback hidden" id="feedback" aria-live="polite"></div></section>
+  </main>
+  <section class="panel portal hidden" id="portal" aria-label="教师查看">
+    <div class="eyebrow">Teacher portal</div>
+    <h1>输入学生发来的十字母代码</h1>
+    <p>每个模块一个代码，可在另一台设备查看得分、每题作答、重点题表现及本篇用时，并可展开逐项解析。</p>
+    <div class="row"><input id="codeInput" aria-label="十字母代码" maxlength="10" autocomplete="off" spellcheck="false" placeholder="输入十个英文字母"><button id="lookupBtn" type="button">查看记录</button></div>
+    <div class="error" id="lookupError" role="alert"></div>
+    <div id="report" class="report hidden"></div>
+    <details id="teacherNotes" class="teaching-notes"></details>
+    <p class="smallprint">无需联网。计时从点击开始至提交；超过半小时的用时在代码中显示为 ≥30:00。批注只留在学生的浏览器内，不随代码发送。</p>
+  </section>
+  <dialog id="noteDialog" aria-labelledby="noteHeading">
+    <form id="noteForm">
+      <h2 id="noteHeading">文字批注</h2>
+      <p id="noteExcerpt"></p>
+      <label for="noteText" class="smallprint">写在选中的文字旁（不计分）</label>
+      <textarea id="noteText" maxlength="200" required></textarea>
+      <div class="note-actions"><button type="button" id="cancelNote">取消</button><button type="submit">保存批注</button></div>
+    </form>
+  </dialog>
+  <script>
+  'use strict';
+  // Original practice texts; no externally sourced or exam-authentic passages.
+  const papers = [
+    {
+      name: 'Reading',
+      first: 1,
+      minutes: '8–10 分钟',
+      direction: 'Read the passage and choose the best answer to each question.',
+      paragraphs: [
+        "An ordinary temperature reading tells a warehouse worker whether a crate (运输箱) is cold now. It says less about what happened between packing and delivery. To close that gap, a team of engineers has developed a small label that leaves a visible record when the contents of a crate warm beyond a set point.",
+        "The label has two parts: a narrow paper strip and a pocket containing a coloured substance. While the crate stays cold, the substance remains solid. If the temperature rises past the chosen point, it melts and begins to spread along the paper. Cooling stops the movement but does not remove the mark already made. Another warm period can extend the same mark.",
+        "Some existing labels change colour as soon as a temperature limit is crossed; a brief rise can therefore leave the same sign as a much longer one. The new design is intended to make that difference visible. In one test, the marks were still legible after the crates had spent another two weeks in cold storage.",
+        "The team then compared two crates carried along the same route. One warmed for twenty minutes during a single stop; the other warmed for ten minutes at each of two stops under the same conditions. Both had returned to the usual storage temperature by the time they arrived. The lines on the two labels were almost the same length.",
+        "Electronic recorders can show the temperature at particular times, but someone must retrieve the recorder and download its data. The paper label can be read at the unloading bay without a separate reader. It is meant to help staff decide which crates to examine more closely, not to replace a complete record of the trip.",
+        "The labels used so far have been made by hand for trials. In crates exposed to direct sunlight, part of the mark faded where light passed through the cover. A thicker backing (背衬), tested separately to stop the strip from tearing, did not solve that problem. The team hopes to have a version suitable for sale after it improves the cover. It also plans to investigate whether a similar design could be used for shipments of plants."
+      ],
+      questions: [
+        {
+          prompt: "What is paragraph 2 mainly about?",
+          choices: [
+            "Why checking a crate on delivery can miss signs of warming.",
+            "How the label records periods when a crate warms up.",
+            "How engineers choose a temperature limit for a shipment.",
+            "Why different crates need labels with different temperature limits."
+          ],
+          key: 1,
+          skill: "段落主旨",
+          evidence: [[2,"If the temperature rises past the chosen point, it melts and begins to spread along the paper."],[2,"Cooling stops the movement but does not remove the mark already made."]],
+          why: [
+            "第 [1] 段提出到货测温不能还原途中经历；这是研发的背景，不是第 [2] 段的说明任务。",
+            "第 [2] 段按「升温后融化并扩散—冷却后保留痕迹—再次升温可延长」解释记录原理。B 能统摄这一串动作。",
+            "本段用了 the chosen point，却没有说明该温度如何选定。不要把出现过的术语当作段落中心。",
+            "本段有温度阈值，但没有比较不同运输箱需要的阈值；它在解释同一种标签怎样工作。"
+          ]
+        },
+        {
+          prompt: "Which pair of advantages is supported by the passage?",
+          choices: [
+            "Fast production and a mark that stays readable after cooling.",
+            "Easy reading at delivery and protection against direct sunlight.",
+            "A detailed record of the trip and no need for a separate reader.",
+            "A lasting mark in cold storage and no need for a separate reader."
+          ],
+          key: 3,
+          skill: "并列信息核对",
+          evidence: [[3,"the marks were still legible after the crates had spent another two weeks in cold storage"],[5,"The paper label can be read at the unloading bay without a separate reader."]],
+          why: [
+            "痕迹在冷藏后依然可读，但 [6] 只交代试验用标签是手工制作的，没有数据支持「生产快」。",
+            "读起来方便有依据，但 [6] 的直接日晒会让部分痕迹褪色。不能把仍未解决的问题写成优点。",
+            "不需要读卡设备是真的；[5] 的完整旅途记录是电子设备擅长的，不是纸标签的能力。",
+            "第 [3] 段证实冷藏后痕迹仍然清晰，第 [5] 段证实可直接读。and 两边分别有证据。"
+          ]
+        },
+        {
+          prompt: "What can be inferred from the trial described in paragraph 4?",
+          choices: [
+            "Similar marks need not come from the same pattern of warming.",
+            "Two short periods of warming tend to leave a longer mark than one long period.",
+            "A second period of warming records over the mark from the first period.",
+            "The length of the mark mostly reflects the temperature on arrival."
+          ],
+          key: 0,
+          skill: "证据边界：数据相近 ≠ 历程相同",
+          hotspot: true,
+          evidence: [[4,"One warmed for twenty minutes during a single stop; the other warmed for ten minutes at each of two stops under the same conditions."],[4,"The lines on the two labels were almost the same length."]],
+          why: [
+            "一个箱子连续升温一次，另一个分两次升温，最后线长却近似。可以读出有升温记录，却不能据此判断经历是一段还是两段。",
+            "[4] 设定的是等长的总温暖时间；观测结果是两条线近似等长，不支持「分两次会更长」。",
+            "[2] 说另一段升温会 extend the same mark，不是覆盖或抹去前一次。[4] 也没有看到前一段痕迹被消除。",
+            "两箱到达时都已恢复常规冷藏温度，但标签仍保留此前的痕迹。读数不能只解释为到货时的温度。"
+          ]
+        },
+        {
+          prompt: "What is implied about the label in the last paragraph?",
+          choices: [
+            "Its mark fades mainly because the paper strip tears during transport.",
+            "A version has already been adapted for use in shipments of plants.",
+            "The trial design still needs a change before the team is ready to sell it.",
+            "The thicker backing has made further changes to the cover unnecessary."
+          ],
+          key: 2,
+          skill: "证据边界：原因归属与研发状态",
+          hotspot: true,
+          evidence: [[6,"part of the mark faded where light passed through the cover"],[6,"The team hopes to have a version suitable for sale after it improves the cover."]],
+          why: [
+            "faded 是原文的结果，但原因被替换了。阳光穿过盖层导致褪色；加厚背衬防的是撕裂。两个现象不能互接因果。",
+            "plans to investigate whether 说明尚在规划、连可行性都待研究；选项的 has already been adapted 把规划读成完成。",
+            "现有标签只用于试验；after it improves the cover 把适合销售设在改进盖层之后。推出的是现在尚未达到这一研发阶段。",
+            "背衬在另一项测试里防撕裂；did not solve that problem 明确说它未解决褪色，不能据此省掉改进盖层。"
+          ]
+        },
+        {
+          prompt: "Which of the following is the best title for the passage?",
+          choices: [
+            "Keeping Crates Cold Between Packing and Delivery",
+            "A Paper Label That Records Warming in Transit",
+            "Why Electronic Temperature Recorders Are Being Replaced",
+            "Designing a Better Cover for Labels Used in Cold Storage"
+          ],
+          key: 1,
+          skill: "标题：对象、功能和范围",
+          evidence: [[1,"a small label that leaves a visible record when the contents of a crate warm beyond a set point"],[5,"It is meant to help staff decide which crates to examine more closely, not to replace a complete record of the trip."]],
+          why: [
+            "标签所做的是记录升温，不是让箱子保持低温。把监测功能换成了预防功能。",
+            "对象是纸标签，作用是留下运输途中升温的记录；能解释原理、对照测试，也容纳优点与局限。",
+            "[5] 只是比较适用场景，明确说标签不代替完整记录。选项把对照物和潜在替代都抬成了主旨。",
+            "改进盖层是最后一段的未来任务，不能覆盖前几段对新标签及测试的介绍。"
+          ]
+        }
+      ],
+      map: [
+        "到货测温的盲点 → 引出记录运输经历的标签。",
+        "温度越过阈值 → 痕迹怎样产生、保留、延长。",
+        "对比旧标签，并给出痕迹保存的测试证据。",
+        "对照试验 → 线长能支持什么、不能区分什么。",
+        "实际用途 → 便于现场筛查，但不等于完整记录。",
+        "现有局限 → 分开处理撕裂与褪色；商用和新用途尚属计划。"
+      ],
+      teacher: "期中 D 篇第 34 题：D 保留了「佩戴不舒服」的真实结果，却把 size/weight 换成 material；选项还可能把计划说成已用。本篇第 4 题做同结构迁移；第 3 题进一步查能否从相同数据区分不同过程。第 1、5 题用于确认主旨能力是否保持，不宜据此再推定主旨薄弱。可追问：把第 4 题 A 改成原文能支持的一句话，需要换掉哪部分？"
+    },
+    {
+      name: 'Cloze',
+      first: 41,
+      minutes: '10–13 分钟',
+      direction: 'Read the whole passage, then choose the word that best fits each numbered blank.',
+      paragraphs: [
+        "During a school break, I helped at a community radio station that invited teenagers to make a short programme about their neighbourhood. Most had never heard their own work on air. The station gave them a {41} for stories that might otherwise stay within their families.",
+        "I was {42} to a team of four and asked to help with editing. The first plan was to interview people on one street. I was {43} about the idea; I could think of nothing there that a listener would want to hear for ten minutes.",
+        "That assumption did not {44} our first visit. A baker described how his father had taught him to tell when dough was ready by touch alone. What stayed with me was the long {45} before he mentioned his father. I nearly cut it, then remembered how everyone had waited for him to continue. We {46} it in the programme. I had judged interviews by how smoothly they moved. Now the quietest moments seemed to {47} as much as words, and I began to {48} the way the group listened.",
+        "The girl who interviewed the baker feared he would resent hearing himself hesitate on air. When he called to say that the pause was the part he most wanted to keep, she said with noticeable {49}, ‘I thought he might ask us to take the whole thing down.’ She asked if she could edit a second piece. The manager {50} her request by handing her another recording. I heard {51} requests from two others. They had waited for me to make every cut before. This experience had {52} their view of what they could do on their own.",
+        "On my last day I could have congratulated them and left. Instead I made a {53}: I would come in for one hour each month if they needed me. They already had their next programme planned, so those meetings would not be a {54} of our first workshop. We would deal with problems they brought in and leave the final cuts to them. I was going back to {55} their work, not to take it over."
+      ],
+      questions: [
+        {
+          choices: ["reason","platform","reward","routine"], key:1, skill:"情境中的名词",
+          evidence:[[1,"Most had never heard their own work on air."],[1,"stories that might otherwise stay within their families"]],
+          why:["广播不是给故事找一个存在的理由，而是让作品能传播出去。","platform 在这里是发表渠道。on air 和 otherwise stay within their families 一起说明听众范围变了。","没有比赛、付出后得到奖励等信息；广播电台为发布作品提供条件。","routine 是固定日常流程；此处介绍的是分享作品的渠道。"]
+        },
+        {
+          choices:["compared","exposed","returned","assigned"], key:3, skill:"动词搭配与角色",
+          evidence:[[2,"to a team of four and asked to help with editing"]],
+          why:["没有评价我和团队的相同或不同。","exposed to 强调接触某种事物；这里是分配进小组并承担剪辑工作。","原文没有说我原本属于这个组、后来回去。","be assigned to a team 表示被分配到某组，后面的剪辑任务验证了角色。"]
+        },
+        {
+          choices:["doubtful","curious","enthusiastic","relaxed"], key:0, skill:"情绪与解释分句",
+          evidence:[[2,"I could think of nothing there that a listener would want to hear for ten minutes."]],
+          why:["分号后是怀疑的具体内容：作者觉得一条街找不到够吸引听众的素材。","对节目可能性好奇说得通，但后半句具体读出的是「恐怕行不通」。","积极期待与找不到有趣材料这条证据不贴合。","没有听出焦虑不等于放松；本句要判断的是作者对方案可行性的看法。"]
+        },
+        {
+          choices:["delay","require","survive","explain"], key:2, skill:"转折与熟词活用",
+          evidence:[[2,"I could think of nothing there that a listener would want to hear for ten minutes."],[3,"A baker described how his father had taught him to tell when dough was ready by touch alone."]],
+          why:["采访确实进行了，先前判断没有拖延它。","require 是需要；下一段并非说这个假设需要一次实地访问。","假设没有经受住第一次走访。实际采访动摇了「一条街无故事可讲」的预判；survive 在此意为经受住。","访问结果推翻假设，不是由假设解释了访问。"]
+        },
+        {
+          choices:["discussion","pause","argument","recording"], key:1, skill:"下文的动作线索",
+          evidence:[[3,"everyone had waited for him to continue"],[4,"the pause was the part he most wanted to keep"]],
+          why:["大家等待他继续，而不是在和他进行一段长讨论。","停下来想起父亲后才继续；第 [4] 段也直接回指这段 pause。","文中没有意见冲突，两段都在描写说话前的停顿。","有录音是大背景；大家等待的不是录音结束，而是说话者继续。"]
+        },
+        {
+          choices:["balanced","replaced","repeated","left"], key:3, skill:"动作逆转",
+          evidence:[[3,"I nearly cut it, then remembered how everyone had waited for him to continue."],[4,"the pause was the part he most wanted to keep"]],
+          why:["没有两个部分需要平衡；作者在决定是否删掉一个停顿。","没有用别的声音替换原来的停顿；后面当事人还听得到并希望保留。","没有把同一段停顿重复放入节目。","nearly cut 并不表示已经删了。left it in 与后文 keep 呼应，指保留原来的停顿。"]
+        },
+        {
+          choices:["interrupt","conclude","communicate","improve"], key:2, skill:"隐含信息与动词语义",
+          evidence:[[3,"What stayed with me was the long pause before he mentioned his father."],[3,"everyone had waited for him to continue"]],
+          why:["作者关注停顿也能传递含义，不是它打断了多少内容。","停顿出现在他提及父亲之前，谈话并未因此结束。","communicate as much as words 指沉默也能传递和语言一样多的信息；保留停顿是因为它有意义。","作者改变的是对流畅与表达意义的看法，不是认为停顿让词语本身变好了。"]
+        },
+        {
+          choices:["appreciate","doubt","test","imitate"], key:0, skill:"叙述者评价变化",
+          evidence:[[3,"I had judged interviews by how smoothly they moved."],[3,"the quietest moments seemed to communicate as much as words"]],
+          why:["从只看访谈是否流畅，到看见静默的价值；他开始欣赏小组耐心倾听的方式。","他不再急于剪掉停顿，写的是肯定而不是怀疑小组怎样听。","这段记录的是理解改变，未安排测试他们的听法。","他留意并认可小组的倾听，但没有描写有意仿照他们的动作。"]
+        },
+        {
+          choices:["pride","impatience","regret","relief"], key:3, skill:"情绪：担忧解除 ≠ 为成果自豪", hotspot:true,
+          evidence:[[4,"feared he would resent hearing himself hesitate on air"],[4,"the pause was the part he most wanted to keep"],[4,"I thought he might ask us to take the whole thing down."]],
+          why:["节目得到肯定，pride 看似可选。但引语表达的是「我本以为他会要求下架」，重心是先前担忧落空，而非为本人的表现骄傲。","未写等得不耐烦。电话来了之后，原先害怕发生的事没有发生。","她以前担心剪辑决定不妥，现在得到了肯定；语境不指向想撤回自己的做法。","用「原先怕什么 → 来电后发生了什么」判定：她原怕对方反感，对方却希望保留停顿，所以如释重负。"]
+        },
+        {
+          choices:["questioned","granted","withdrew","repeated"], key:1, skill:"具体行动验证意图",
+          evidence:[[4,"She asked if she could edit a second piece."],[4,"by handing her another recording"]],
+          why:["直接交给她一份新录音，没有质疑这项请求。","grant a request 是同意请求；给她下一份素材把许可付诸行动。","请求是女孩提出的，不是经理撤回自己原本的请求。","经理并未复述请求，而是给了她第二份剪辑素材。"]
+        },
+        {
+          choices:["unrelated","unusual","similar","uncertain"], key:2, skill:"同类反应的跨句呼应",
+          evidence:[[4,"She asked if she could edit a second piece."],[4,"They had waited for me to make every cut before."]],
+          why:["后文用 they 一起写变化；这些请求是与女孩的请求同类的例子。","没有比较请求是否反常；句子强调其他人也希望尝试。","similar 在这里指同类。女孩先提出再剪一段，另外两人也提出了相近的请求。","他们直接发出请求；uncertain 不足以写出与女孩之间的内容呼应。"]
+        },
+        {
+          choices:["reshaped","revealed","confirmed","recorded"], key:0, skill:"动词因果：造成变化 ≠ 呈现已有看法", hotspot:true,
+          evidence:[[4,"She asked if she could edit a second piece."],[4,"They had waited for me to make every cut before."],[4,"their view of what they could do on their own"]],
+          why:["以前等大人决定每一刀，现在多人请求自己剪下一段。经验促成了对「我能独立做什么」的重新认识，所以用 reshaped。","revealed 强调显露出原先就有的看法；句子结合前后行为，更强的证据是看法本身发生改变。","confirmed 是证实原有看法；他们之前依赖作者作决定，后来的新请求并非简单印证原判断。","故事里确实录了节目，但动词宾语在这里是他们对自身能力的看法，不是节目内容。"]
+        },
+        {
+          choices:["prediction","commitment","excuse","observation"], key:1, skill:"冒号后具体解释",
+          evidence:[[5,"I would come in for one hour each month if they needed me."]],
+          why:["不是预测别人将来做什么，而是作者主动说明自己将做什么。","冒号后是有条件的具体承诺：如有需要，每月回来一小时。","没有为过去的行为找理由，作者在安排之后的行动。","不是对小组的观察结论，而是对自己后续行为作出承诺。"]
+        },
+        {
+          choices:["recording","summary","repetition","test"], key:2, skill:"新的任务与旧活动对比",
+          evidence:[[5,"They already had their next programme planned"],[5,"We would deal with problems they brought in and leave the final cuts to them."]],
+          why:["工作坊和录音相关，但这里比较新会面与旧工作坊的安排，不是说会不会录下旧课。","下次处理新节目遇到的问题，不是复述旧工作坊的要点。","有自己的新节目，回来只处理他们带来的问题，所以不会原样重做第一次工作坊。","没有考核；剪辑决定留给他们，作者只在需要时提供帮助。"]
+        },
+        {
+          choices:["judge","expand","present","sustain"], key:3, skill:"行动目的：持续支持 ≠ 扩大或接管", hotspot:true,
+          evidence:[[5,"if they needed me"],[5,"deal with problems they brought in and leave the final cuts to them"],[5,"not to take it over"]],
+          why:["反复见面不是为了评等级，而是解决他们带来的实际问题。","新增节目是学生自己的计划；作者回来提供有限、持续的支持，文本没说她要扩大项目规模。","团队制作广播是背景；回来的具体任务是遇到困难时帮忙，没有要代替他们发布作品。","每月在需要时帮一把，让他们自己的工作能继续。sustain 对应持续支持，not to take it over 又界定了支持的边界。"]
+        }
+      ],
+      map: [
+        "交代临时参与社区电台，以及活动为青少年提供的机会。",
+        "职责与起初的怀疑：一条街能产出什么故事？",
+        "现场经历修正预想，叙述者开始理解沉默和倾听的价值。",
+        "用一位组员的情绪、主动请求和其他人的反应写出能力认知变化。",
+        "用具体承诺和回返的目的收束：解决困难，保留他们自身的决定权。"
+      ],
+      teacher: "期中完形第 49、52、55 题有涂改，不能复原原选，以下是三处需要验证的考点：49 的 quiet 不能独立区分 pride 和 relief；52 要读清经历是造成改变还是只反映看法；55 要从前文的 maintain 和 return 推回行动目的。新篇对应 49、52、55。建议让学生在新篇交卷后各圈一条决定性线索：担忧如何解除、前后行为如何变、作者回来具体做什么。"
+    }
+  ];
+
+  const $ = selector => document.querySelector(selector);
+  const labels = ['A','B','C','D'];
+  let current = 0, startedAt = null, tick = null, groups = [];
+  const completed = papers.map(() => null);
+
+  function el(tag, klass, value) {
+    const node = document.createElement(tag);
+    if (klass) node.className = klass;
+    if (value !== undefined) node.textContent = value;
+    return node;
+  }
+
+  function seconds() {
+    return startedAt === null ? 0 : Math.max(0,Math.floor((Date.now()-startedAt)/1000));
+  }
+
+  function formatTime(n) {
+    return String(Math.floor(n/60)).padStart(2,'0') + ':' + String(n%60).padStart(2,'0');
+  }
+
+  function updateClock() {
+    $('#clock').textContent = formatTime(seconds());
+  }
+
+  function stopClock() {
+    clearInterval(tick);
+    tick = null;
+    startedAt = null;
+  }
+
+  function activateNav(key) {
+    document.querySelectorAll('.nav button').forEach(button => {
+      const active = button.dataset.go === String(key);
+      button.classList.toggle('active',active);
+      if (active) button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
+    });
+  }
+
+  function picks() {
+    return groups.map(group => {
+      const i = group.findIndex(input=>input.checked);
+      return i < 0 ? null : i;
+    });
+  }
+
+  function updateProgress() {
+    $('#progress').textContent = '已答 '+picks().filter(v=>v!==null).length+' / '+groups.length;
+  }
+
+  function createQuestions(paper) {
+    const target = $('#questions');
+    target.replaceChildren();
+    target.classList.toggle('cloze',paper.name==='Cloze');
+    groups = paper.questions.map((q,i)=>{
+      const number = paper.first+i;
+      const section = el('fieldset','question-card');
+      section.lang = 'en';
+      const legend = el('legend',q.prompt?'eyebrow':'blank-legend',q.prompt?'Question '+number:String(number));
+      section.append(legend);
+      if (q.prompt) section.append(el('p','question',q.prompt));
+      const options = el('div','options');
+      const inputs = q.choices.map((choice,j)=>{
+        const label = el('label','option');
+        const input = el('input');
+        input.type = 'radio';
+        input.name = 'question-'+number;
+        input.value = j;
+        input.addEventListener('change',()=>{
+          updateProgress();
+          $('#formError').textContent='';
+        });
+        label.append(input,el('span','letter',labels[j]+'.'),el('span',null,choice));
+        options.append(label);
+        return input;
+      });
+      section.append(options);
+      target.append(section);
+      return inputs;
+    });
+    updateProgress();
+  }
+
+  function render(i) {
+    current = i;
+    stopClock();
+    const p = papers[i];
+    $('#clock').textContent = '00:00';
+    $('#studentView').classList.remove('hidden');
+    $('#intro').classList.remove('hidden');
+    $('#portal').classList.add('hidden');
+    $('#feedback').classList.add('hidden');
+    $('#feedback').replaceChildren();
+    $('#answerArea').classList.add('hidden');
+    $('#questions').replaceChildren();
+    $('#startBtn').classList.remove('hidden');
+    $('#submitBtn').disabled = false;
+    $('#formError').textContent = '';
+    $('#articleTitle').textContent = p.name;
+    $('#articleMeta').textContent = '原创模拟 · '+p.paragraphs.length+' 段 · 非真题';
+    $('#practiceNo').textContent = 'Part '+(i+1)+' / '+papers.length;
+    $('#practiceHeading').textContent = p.name+' · '+p.questions.length+' questions';
+    $('#direction').textContent = p.direction;
+    $('#minutes').textContent = '建议 '+p.minutes+'，到时不会自动交卷。';
+    groups = [];
+    annotation.reset();
+    $('#readingPanel').scrollTop=0;
+    activateNav(i);
+    if (completed[i]) {
+      const attempt = completed[i];
+      showPassage();
+      attempt.answers.forEach((v,j)=>{groups[j][v].checked=true;});
+      freezeAnswers(attempt.elapsed);
+      showFeedback(attempt,false);
+    }
+    window.scrollTo(0,0);
+  }
+
+  function showPassage() {
+    const p=papers[current];
+    createQuestions(p);
+    $('#answerArea').classList.remove('hidden');
+    $('#startBtn').classList.add('hidden');
+    annotation.openPassage(p);
+  }
+
+  function start() {
+    if (startedAt !== null || completed[current]) return;
+    startedAt = Date.now();
+    showPassage();
+    tick=setInterval(updateClock,1000);
+    updateClock();
+    if (window.matchMedia('(max-width: 870px)').matches) $('#readingPanel').scrollIntoView({block:'start'});
+  }
+
+  // Non-overlapping space below earlier sets; code carries module, choices and elapsed time.
+  const prefix = 1n << 40n;
+  const limit = 1n << 44n;
+  const maxElapsed = 1800;
+  const timeSlots = BigInt(maxElapsed+1);
+  const readSpace = 4n ** BigInt(papers[0].questions.length);
+  const clozeSpace = 4n ** BigInt(papers[1].questions.length);
+  const payloadSpace = (readSpace+clozeSpace)*timeSlots;
+
+  function check(n) {
+    let x = (n ^ (n>>12n))*0x9e3779b1n;
+    x ^= x>>17n;
+    x ^= x>>39n;
+    return x & 7n;
+  }
+
+  function encode(paper,answers,elapsed) {
+    if (!papers[paper] || answers.length!==papers[paper].questions.length ||
+        !answers.every(n=>Number.isInteger(n)&&n>=0&&n<4) ||
+        !Number.isInteger(elapsed)||elapsed<0) throw Error('作答记录不完整。');
+    const choices = answers.reduce((n,v)=>n*4n+BigInt(v),0n);
+    const payload = ((paper===0?0n:readSpace)+choices)*timeSlots+BigInt(Math.min(maxElapsed,elapsed));
+    let value=prefix+8n*payload+check(payload);
+    if (value>=limit) throw Error('记录超出代码范围。');
+    let code='';
+    for(let i=0;i<10;i++){
+      code=String.fromCharCode(65+Number(value%26n))+code;
+      value/=26n;
+    }
+    return code;
+  }
+
+  function decode(code) {
+    if (!/^[A-Z]{10}$/.test(code)) throw Error('请输入恰好十个英文字母。');
+    let value=0n;
+    for(const c of code) value=value*26n+BigInt(c.charCodeAt(0)-65);
+    if(value<prefix||value>=prefix+8n*payloadSpace) throw Error('不是本练习的代码。旧题组请用原文件查看。');
+    value-=prefix;
+    const payload=value/8n;
+    if(check(payload)!==value%8n) throw Error('代码校验未通过，请检查字母。');
+    const elapsed=Number(payload%timeSlots);
+    let choices=payload/timeSlots;
+    const paper=choices<readSpace?0:1;
+    if(paper===1) choices-=readSpace;
+    const answers=Array.from({length:papers[paper].questions.length},()=>0);
+    for(let i=answers.length-1;i>=0;i--){
+      answers[i]=Number(choices%4n);
+      choices/=4n;
+    }
+    return {paper,answers,elapsed};
+  }
+
+  function freezeAnswers(elapsed) {
+    $('#clock').textContent = formatTime(elapsed);
+    $('#submitBtn').disabled = true;
+    $('#formError').textContent = '';
+    groups.flat().forEach(input=>{ input.disabled=true; });
+    updateProgress();
+  }
+
+  function submit() {
+    if(startedAt===null||completed[current]) return;
+    const p=papers[current];
+    const answers=picks();
+    const missing=answers.indexOf(null);
+    if(missing>=0){
+      $('#formError').textContent = '第 '+(p.first+missing)+' 题还没有选择。';
+      groups[missing][0].focus();
+      return;
+    }
+    const elapsed=seconds();
+    const code=encode(current,answers,elapsed);
+    const attempt={paper:current,answers,elapsed,code};
+    completed[current]=attempt;
+    stopClock();
+    freezeAnswers(elapsed);
+    showFeedback(attempt,true);
+  }
+
+  function score(p,answers,onlyFocus=false) {
+    const ids=p.questions.map((q,i)=>i).filter(i=>!onlyFocus||p.questions[i].hotspot);
+    return ids.filter(i=>p.questions[i].key===answers[i]).length+' / '+ids.length;
+  }
+
+  function showMap(p) {
+    const box = el('details','teaching-notes');
+    const map=el('ol','paragraph-map');
+    p.map.forEach(text=>map.append(el('li',null,text)));
+    box.append(el('summary',null,'查看语篇结构'),map);
+    return box;
+  }
+
+  function completedCloze(p) {
+    const box=el('details','teaching-notes');
+    const joined=el('div','solved-passage');
+    joined.lang='en';
+    p.paragraphs.forEach((para,i)=>{
+      const line=el('p');
+      line.append(el('span','num','['+(i+1)+']'));
+      for(const part of para.split(/(\{\d+\})/g)){
+        const slot=part.match(/^\{(\d+)\}$/);
+        if(slot) {
+          const q=p.questions[Number(slot[1])-p.first];
+          line.append(el('strong','filled',q.choices[q.key]),el('sup','filled-number',slot[1]));
+        } else {
+          line.append(el('span',null,part));
+        }
+      }
+      joined.append(line);
+    });
+    box.append(el('summary',null,'查看填好的完形全文'),joined);
+    return box;
+  }
+
+  function itemReview(p,i,pick) {
+    const q=p.questions[i];
+    const correct=pick===q.key;
+    const details=el('details','item-review');
+    const summary=el('summary',correct?'good':'bad',
+      (p.first+i)+' · '+(correct?'正确':'错误')+' · 答案 '+labels[q.key]+(q.prompt?'':'. '+q.choices[q.key]));
+    details.append(summary);
+    if(q.prompt) {
+      const title=el('p','question',q.prompt);
+      title.lang='en';
+      details.append(title);
+    }
+    details.append(el('p','hint','你的选择：'+labels[pick]+'. '+q.choices[pick]+'｜考点：'+q.skill));
+    details.append(el('h4',null,'原文依据'));
+    q.evidence.forEach(([para,quote])=>{
+      const block=el('blockquote','sentence','['+para+'] '+quote);
+      block.lang='en';
+      details.append(block);
+    });
+    const list=el('ul','option-analysis');
+    q.choices.forEach((text,j)=>{
+      const row=el('li',j===q.key?'key-option':'');
+      const head=el('strong',null,labels[j]+'. '+text);
+      head.lang='en';
+      row.append(head,el('p',null,q.why[j]));
+      list.append(row);
+    });
+    details.append(list);
+    return details;
+  }
+
+  function showFeedback(attempt,scroll) {
+    const p=papers[attempt.paper];
+    const box=$('#feedback');
+    box.replaceChildren();
+    box.classList.remove('hidden');
+    const heading=el('h2','verdict',p.name+' · '+score(p,attempt.answers));
+    heading.tabIndex=-1;
+    const time=el('p',null,'阅读与作答用时 '+formatTime(attempt.elapsed)+' · 本篇已提交');
+    box.append(heading,time);
+    const codebox=el('div','codebox');
+    codebox.append(el('p',null,'本篇十字母代码 · 发给老师'),el('div','code',attempt.code));
+    const copy=el('button','copy','复制代码');
+    copy.type='button';
+    copy.addEventListener('click',async()=>{
+      try {
+        await navigator.clipboard.writeText(attempt.code);
+        copy.textContent='已复制';
+      } catch {
+        copy.textContent='请手动复制上方代码';
+      }
+    });
+    codebox.append(copy);
+    box.append(codebox,el('h3',null,'逐题反馈'));
+    p.questions.forEach((q,i)=>{
+      const result=itemReview(p,i,attempt.answers[i]);
+      result.open=q.hotspot||q.key!==attempt.answers[i];
+      box.append(result);
+    });
+    if(attempt.paper===1) box.append(completedCloze(p));
+    box.append(showMap(p));
+    if(scroll){
+      heading.focus({preventScroll:true});
+      box.scrollIntoView({block:'start',behavior:'smooth'});
+    }
+  }
+
+  function rows(pairs) {
+    const dl=el('dl');
+    pairs.forEach(([k,v])=>dl.append(el('dt',null,k),el('dd',null,v)));
+    return dl;
+  }
+
+  function teacherNotes() {
+    const panel=$('#teacherNotes');
+    panel.replaceChildren(el('summary',null,'教师备课 · 原卷失分点与本练习对应'));
+    papers.forEach(p=>panel.append(el('h3',null,p.name),el('p',null,p.teacher),showMap(p)));
+  }
+
+  function lookup() {
+    const code=$('#codeInput').value.trim().toUpperCase().replace(/\s/g,'');
+    const report=$('#report');
+    report.classList.add('hidden');
+    report.replaceChildren();
+    $('#lookupError').textContent='';
+    let attempt;
+    try { attempt=decode(code); }
+    catch(error) { $('#lookupError').textContent=error.message; return; }
+    const p=papers[attempt.paper];
+    report.append(el('h2',null,'提交记录'),rows([
+      ['模块',p.name],
+      ['正确题数',score(p,attempt.answers)],
+      ['本组重点题',score(p,attempt.answers,true)+'（Reading: 3、4；Cloze: 49、52、55）'],
+      ['阅读与作答用时',(attempt.elapsed===maxElapsed?'≥ ':'')+formatTime(attempt.elapsed)]
+    ]));
+    p.questions.forEach((q,i)=>{
+      const item=itemReview(p,i,attempt.answers[i]);
+      item.open=q.key!==attempt.answers[i];
+      report.append(item);
+    });
+    if(attempt.paper===1) report.append(completedCloze(p));
+    report.classList.remove('hidden');
+  }
+
+  const annotation = (() => {
+    const art = $('#article');
+    const tools = $('#annotationTools');
+    const dialog = $('#noteDialog');
+    const noteList = $('#noteList');
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const storeKey = 'midterm-reading-cloze:20261205:annotations';
+    const tokenise = text => text.match(/\S+\s*/g) || [];
+    const wordCounts = papers.map(p => p.paragraphs.reduce((n,para) => n + tokenise(para).length, 0));
+    const undo = papers.map(() => []);
+    const instructions = {
+      read:'可正常滚动；点带蓝色点线的文字可打开批注。',
+      pen:'在正文上按住拖动，可自由划线或圈画。',
+      highlight:'从一个词拖到另一个词，给这段文字加高亮。',
+      note:'点一个词或拖选一段文字，添加批注。',
+      erase:'点一下笔迹或已标文字，擦掉最近的一处标记。'
+    };
+    let persistent = true;
+    let marks = papers.map(() => []);
+    try {
+      const payload = JSON.parse(window.localStorage.getItem(storeKey) || 'null');
+      if (Array.isArray(payload)) marks = papers.map((_,i) =>
+        Array.isArray(payload[i]) ? payload[i].filter(mark => validMark(mark, i)) : []);
+    } catch { persistent = false; }
+
+    let mode = 'read';
+    let ink = null;
+    let words = [];
+    let boxes = [];
+    let preview = [];
+    let gesture = null;
+    let draft = null;
+
+    function validMark(mark, paper) {
+      if (!mark || typeof mark !== 'object') return false;
+      if (mark.kind === 'pen') {
+        return Array.isArray(mark.points) && mark.points.length > 0 && mark.points.length <= 2400 &&
+          mark.points.every(p => Array.isArray(p) && p.length === 5 && p.every(Number.isFinite) &&
+            Number.isInteger(p[2]) && p[2] >= -1 && p[2] < wordCounts[paper]);
+      }
+      const range = Number.isInteger(mark.from) && Number.isInteger(mark.to) &&
+        mark.from >= 0 && mark.from <= mark.to && mark.to < wordCounts[paper];
+      return range && (mark.kind === 'highlight' ||
+        (mark.kind === 'note' && typeof mark.text === 'string' && mark.text.length <= 200));
+    }
+
+    function persist() {
+      try {
+        window.localStorage.setItem(storeKey, JSON.stringify(marks));
+        persistent = true;
+      } catch { persistent = false; }
+    }
+
+    function hint() {
+      const saved = persistent ? '标注留在此浏览器。' : '本浏览器未保存标注，关闭页面会丢失。';
+      const touch = mode !== 'read' && window.matchMedia('(pointer: coarse)').matches ?
+        '点「阅读」后可继续滑动。' : '';
+      $('#toolHint').textContent = instructions[mode] + touch + ' ' + saved;
+    }
+
+    function setMode(next) {
+      cancelGesture();
+      mode = next;
+      art.dataset.tool = next;
+      tools.querySelectorAll('button[data-tool]').forEach(button =>
+        button.setAttribute('aria-pressed', String(button.dataset.tool === next)));
+      if (next !== 'read') window.getSelection()?.removeAllRanges();
+      hint();
+    }
+
+    function reset() {
+      cancelGesture();
+      draft = null;
+      if (dialog.open) closeNote();
+      words = [];
+      boxes = [];
+      ink = null;
+      tools.classList.add('hidden');
+      noteList.classList.add('hidden');
+      noteList.replaceChildren();
+      art.classList.add('locked');
+      art.replaceChildren(el('p',null,'点击「开始阅读」，同时显示文章和题目。'));
+      setMode('read');
+    }
+
+    function openPassage(paper) {
+      words = [];
+      const passage = el('div','passage-text');
+      passage.lang = 'en';
+      paper.paragraphs.forEach((content,paraIndex) => {
+        const paragraph = el('p');
+        paragraph.append(el('span','num','['+(paraIndex+1)+']'));
+        tokenise(content).forEach(token => {
+          const blank = token.match(/\{(\d+)\}/);
+          const word = el('span',blank?'word blank':'word',blank?token.replace(blank[0],'['+blank[1]+'] ____'):token);
+          if(blank) word.setAttribute('aria-label','Blank '+blank[1]);
+          word.dataset.word = String(words.length);
+          word.dataset.para = String(paraIndex+1);
+          words.push(word);
+          paragraph.append(word);
+        });
+        passage.append(paragraph);
+      });
+      ink = document.createElementNS(svgNS,'svg');
+      ink.classList.add('ink-layer');
+      ink.setAttribute('aria-hidden','true');
+      ink.setAttribute('focusable','false');
+      art.classList.remove('locked');
+      art.replaceChildren(passage, ink);
+      tools.classList.remove('hidden');
+      setMode('read');
+      paint();
+    }
+
+    function geometry() {
+      if (!ink || !words.length) return false;
+      const outer = art.getBoundingClientRect();
+      if (!outer.width || !outer.height) return false;
+      ink.setAttribute('viewBox','0 0 '+outer.width+' '+outer.height);
+      boxes = words.map(word => {
+        const b = word.getBoundingClientRect();
+        return {x:b.left-outer.left, y:b.top-outer.top, w:b.width, h:b.height};
+      });
+      return true;
+    }
+
+    function nearest(point, maxDistance=Infinity) {
+      let best = -1;
+      let bestDistance = maxDistance*maxDistance;
+      for (let i = 0; i < boxes.length; i++) {
+        const b = boxes[i];
+        const dx = Math.max(0, b.x-point.x, point.x-b.x-b.w);
+        const dy = Math.max(0, b.y-point.y, point.y-b.y-b.h);
+        const distance = dx*dx + dy*dy;
+        if (distance < bestDistance) {
+          best = i;
+          bestDistance = distance;
+          if (distance === 0) break;
+        }
+      }
+      return best;
+    }
+
+    function eventPoint(event, clamp=false) {
+      const outer = art.getBoundingClientRect();
+      const x = event.clientX - outer.left, y = event.clientY - outer.top;
+      return !clamp ? {x,y} : {
+        x:Math.max(0,Math.min(outer.width,x)), y:Math.max(0,Math.min(outer.height,y))
+      };
+    }
+
+    function recordPoint(point) {
+      const i = nearest(point,80);
+      const b = boxes[i];
+      const round = n => Math.round(n*10)/10;
+      return [round(point.x),round(point.y),i,b?round(point.x-b.x):0,b?round(point.y-b.y):0];
+    }
+
+    // Anchor nearby ink samples to words so they follow the text if it wraps differently.
+    // Break a stroke where a resize moved its adjacent words to different lines.
+    function project(points) {
+      let previous;
+      return points.map(p => {
+        const b = boxes[p[2]];
+        const x = b ? b.x+p[3] : p[0];
+        const y = b ? b.y+p[4] : p[1];
+        const skip = !previous ||
+          Math.hypot((x-previous.x)-(p[0]-previous.rawX),(y-previous.y)-(p[1]-previous.rawY)) > 19;
+        previous = {x,y,rawX:p[0],rawY:p[1]};
+        return {x,y,skip};
+      });
+    }
+
+    function pathData(points) {
+      return project(points).map(p => {
+        const x = p.x.toFixed(1), y = p.y.toFixed(1);
+        return p.skip ? 'M'+x+' '+y+'l.06 0' : 'L'+x+' '+y;
+      }).join(' ');
+    }
+
+    function makeStroke(points) {
+      const path = document.createElementNS(svgNS,'path');
+      path.classList.add('ink-stroke');
+      path.setAttribute('d',pathData(points));
+      return path;
+    }
+
+    function paintInk() {
+      if (!geometry()) return;
+      ink.replaceChildren(...marks[current].filter(m => m.kind === 'pen').map(m => makeStroke(m.points)));
+      if (gesture?.kind === 'pen') {
+        gesture.path = makeStroke(gesture.points);
+        ink.append(gesture.path);
+      }
+    }
+
+    function paint() {
+      if (!ink) return;
+      const display = new Uint8Array(words.length);
+      const notes = [];
+      marks[current].forEach((mark,index) => {
+        if (mark.kind === 'pen') return;
+        for (let i = mark.from; i <= mark.to; i++) display[i] |= mark.kind === 'note' ? 2 : 1;
+        if (mark.kind === 'note') notes.push([mark,index]);
+      });
+      words.forEach((word,i) => {
+        word.classList.toggle('is-highlighted',Boolean(display[i]&1));
+        word.classList.toggle('is-noted',Boolean(display[i]&2));
+      });
+      noteList.replaceChildren();
+      noteList.classList.toggle('hidden',!notes.length);
+      if (notes.length) {
+        noteList.append(el('h2',null,'本篇批注 · '+notes.length+' 条'));
+        const list = el('ul');
+        notes.forEach(([mark,index]) => {
+          const item = el('li');
+          const button = el('button',null,'['+words[mark.from].dataset.para+'] '+mark.text);
+          button.type = 'button';
+          button.addEventListener('click',() => openNote(mark.from,mark.to,index));
+          item.append(button);
+          list.append(item);
+        });
+        noteList.append(list);
+      }
+      $('#undoAnnotation').disabled = !undo[current].length;
+      $('#clearAnnotations').disabled = !marks[current].length;
+      paintInk();
+      hint();
+    }
+
+    function revise(next) {
+      const history = undo[current];
+      history.push(marks[current]);
+      if (history.length > 50) history.shift();
+      marks[current] = next;
+      persist();
+      paint();
+    }
+
+    function undoMark() {
+      cancelGesture();
+      if (!ink || !undo[current].length) return;
+      marks[current] = undo[current].pop();
+      persist();
+      paint();
+    }
+
+    function clearPreview() {
+      preview.forEach(node => node.classList.remove('preview-highlight','preview-note'));
+      preview = [];
+    }
+
+    function rangePreview(kind, from, to) {
+      clearPreview();
+      preview = words.slice(Math.min(from,to),Math.max(from,to)+1);
+      preview.forEach(node => node.classList.add(kind === 'note'?'preview-note':'preview-highlight'));
+    }
+
+    function distanceToSegment(p,a,b) {
+      const dx=b.x-a.x, dy=b.y-a.y;
+      const len=dx*dx+dy*dy;
+      const t=len?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/len)):0;
+      return Math.hypot(p.x-a.x-t*dx,p.y-a.y-t*dy);
+    }
+
+    function eraseAt(point) {
+      const word = nearest(point,9);
+      const list = marks[current];
+      for (let i = list.length-1; i >= 0; i--) {
+        const m = list[i];
+        const hit = m.kind === 'pen' ? project(m.points).some((p,j,array) =>
+          distanceToSegment(point, p.skip?p:array[j-1], p) < 10) : word >= m.from && word <= m.to;
+        if (hit) {
+          revise(list.filter((_,j) => j !== i));
+          return;
+        }
+      }
+    }
+
+    function cancelGesture() {
+      if (gesture) {
+        const interrupted = gesture;
+        gesture = null;
+        interrupted.path?.remove();
+        if (art.hasPointerCapture?.(interrupted.id)) art.releasePointerCapture(interrupted.id);
+      }
+      clearPreview();
+    }
+
+    function onDown(event) {
+      if (mode === 'read' || gesture || dialog.open || !ink || event.isPrimary === false || event.button !== 0) return;
+      event.preventDefault();
+      if (!geometry()) return;
+      const point = eventPoint(event,mode==='pen');
+      if (mode === 'erase') { eraseAt(point); return; }
+      if (mode === 'pen') {
+        const points = [recordPoint(point)];
+        const path = makeStroke(points);
+        gesture = {id:event.pointerId, kind:'pen',points,path};
+        ink.append(path);
+      } else {
+        const index = nearest(point,26);
+        if (index < 0) return;
+        gesture = {id:event.pointerId,kind:mode,from:index,to:index};
+        rangePreview(mode,index,index);
+      }
+      try { art.setPointerCapture(event.pointerId); } catch { /* native capture is optional */ }
+    }
+
+    function onMove(event) {
+      if (!gesture || gesture.id !== event.pointerId) return;
+      const point = eventPoint(event,gesture.kind==='pen');
+      if (gesture.kind === 'pen') {
+        const last = gesture.points.at(-1);
+        if (gesture.points.length < 2400 && Math.hypot(point.x-last[0],point.y-last[1]) > 1.8) {
+          gesture.points.push(recordPoint(point));
+          gesture.path.setAttribute('d',pathData(gesture.points));
+        }
+      } else {
+        const index = nearest(point,36);
+        if (index >= 0 && index !== gesture.to) {
+          gesture.to = index;
+          rangePreview(gesture.kind,gesture.from,index);
+        }
+      }
+    }
+
+    function onUp(event) {
+      if (!gesture || gesture.id !== event.pointerId) return;
+      onMove(event);
+      const done = gesture;
+      gesture = null;
+      clearPreview();
+      if (done.kind === 'pen') {
+        revise([...marks[current],{kind:'pen',points:done.points}]);
+        return;
+      }
+      const from = Math.min(done.from,done.to), to = Math.max(done.from,done.to);
+      if (done.kind === 'note') openNote(from,to);
+      else revise([...marks[current],{kind:'highlight',from,to}]);
+    }
+
+    function openNote(from,to,index=null) {
+      if (dialog.open || !words[from]) return;
+      draft = {from,to,index};
+      const excerpt = words.slice(from,to+1).map(word => word.textContent.trim()).join(' ');
+      $('#noteExcerpt').textContent = '“'+excerpt.slice(0,185)+(excerpt.length>185?'…':'')+'”';
+      $('#noteText').value = index === null ? '' : marks[current][index].text;
+      rangePreview('note',from,to);
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open','');
+      $('#noteText').focus();
+    }
+
+    function closeNote() {
+      if (dialog.open && typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+      draft = null;
+      clearPreview();
+    }
+
+    tools.querySelectorAll('button[data-tool]').forEach(button =>
+      button.addEventListener('click',() => setMode(button.dataset.tool)));
+    $('#undoAnnotation').addEventListener('click',undoMark);
+    $('#clearAnnotations').addEventListener('click',() => {
+      if (ink && marks[current].length && confirm('清空本篇标注？可以立即撤销。')) revise([]);
+    });
+    art.addEventListener('pointerdown',onDown);
+    art.addEventListener('pointermove',onMove);
+    art.addEventListener('pointerup',onUp);
+    art.addEventListener('pointercancel',event => { if (gesture?.id === event.pointerId) cancelGesture(); });
+    art.addEventListener('lostpointercapture',event => { if (gesture?.id === event.pointerId) cancelGesture(); });
+    art.addEventListener('click',event => {
+      if (mode !== 'read' || window.getSelection()?.toString()) return;
+      const word = event.target.closest('.word.is-noted');
+      if (!word) return;
+      const i = Number(word.dataset.word);
+      const index = marks[current].findLastIndex(m => m.kind === 'note' && m.from <= i && i <= m.to);
+      if (index >= 0) openNote(marks[current][index].from,marks[current][index].to,index);
+    });
+    $('#cancelNote').addEventListener('click',closeNote);
+    $('#noteForm').addEventListener('submit',event => {
+      event.preventDefault();
+      const value = $('#noteText').value.trim();
+      if (!draft || !value) return;
+      const next = marks[current].slice();
+      const mark = {kind:'note',from:draft.from,to:draft.to,text:value};
+      if (draft.index === null) next.push(mark);
+      else next[draft.index] = mark;
+      closeNote();
+      revise(next);
+    });
+    dialog.addEventListener('cancel',event => {
+      event.preventDefault();
+      closeNote();
+    });
+    document.addEventListener('keydown',event => {
+      if (event.key === 'Escape' && !dialog.open && ink && !tools.classList.contains('hidden') && mode !== 'read') {
+        setMode('read');
+      }
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(paintInk).observe(art);
+    else window.addEventListener('resize',paintInk);
+    return {openPassage,reset};
+  })();
+
+  $('#startBtn').addEventListener('click',start);
+  $('#submitBtn').addEventListener('click',submit);
+  $('#lookupBtn').addEventListener('click',lookup);
+  $('#codeInput').addEventListener('keydown',event => { if (event.key === 'Enter') lookup(); });
+  document.querySelectorAll('.nav button').forEach(button => button.addEventListener('click',() => {
+    const key = button.dataset.go;
+    if (button.classList.contains('active')) return;
+    if (startedAt !== null && !confirm('切换页面会结束本次计时和未提交作答。已保存的标注保留。继续吗？')) return;
+    if (key !== 'teacher') { render(Number(key)); return; }
+    stopClock();
+    annotation.reset();
+    $('#studentView').classList.add('hidden');
+    $('#intro').classList.add('hidden');
+    $('#portal').classList.remove('hidden');
+    activateNav('teacher');
+    window.scrollTo(0,0);
+  }));
+  teacherNotes();
+  render(0);
+  </script>
+</body>
+</html>
